@@ -545,7 +545,7 @@
           form.reset();
         } else {
           mensaje.style.color = "#c0392b";
-          mensaje.textContent = "No se pudo enviar. Probá de nuevo en un momento.";
+          mensaje.textContent = "No se pudo enviar: " + (datos.message || "error desconocido") + " (diagnóstico temporal)";
         }
       })
       .catch(function () {
