@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Baudel · ERP para empresas de seguridad</title>
+<style>
+  :root {
+    --navy: #12295a;
+    --navy-dark: #0c1d42;
+    --orange: #e8762b;
+    --gris-fondo: #f3f5f9;
+    --texto: #1c2b4a;
+    --texto-tenue: #5b6c8a;
+    --borde: #e1e6f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    color: var(--texto);
+    background: #fff;
+  }
+  img { max-width: 100%; display: block; }
+  .contenedor { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header -- 2026-11-27 (pedido Diego: "donde esta el logo deberiamos tener todo el
+     fondo azul, letras blancas", tomando como referencia el header real de las apps de
+     Baudel -- navy de punta a punta, el logo en un recuadro blanco, nombre en naranja,
+     borde naranja abajo, mismo lenguaje que portal-auth-py/Objetivos/etc). */
+  header.sitio {
+    border-bottom: 3px solid var(--orange);
+    position: sticky; top: 0; background: var(--navy); z-index: 10;
+  }
+  .barra-nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1180px; margin: 0 auto;
+  }
+  .marca { display: flex; align-items: center; gap: 10px; }
+  .marca .marca-logo {
+    height: 40px; width: 40px; border-radius: 10px; background: #fff;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .marca img { height: 30px; width: 30px; }
+  .marca span { font-size: 1.3rem; font-weight: 700; color: var(--orange); letter-spacing: 0.5px; }
+  nav.links { display: flex; align-items: center; gap: 28px; }
+  nav.links a {
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  }
+  nav.links a:hover { color: var(--orange); }
+  .btn-cta {
+    background: var(--orange); color: #fff; border: none; border-radius: 8px;
+    padding: 11px 22px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    text-decoration: none; display: inline-block;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #fff 0%, var(--gris-fondo) 100%);
+    padding: 64px 0 56px;
+  }
+  /* 2026-11-27 (pedido Diego, tras 2 intentos con capturas reales/mock -- "no me gustan
+     las capturas como quedaron. Lo pienso mas de fondo, detras de las palabras"): en vez
+     de capturas de pantalla, un fondo abstracto navy/naranja (glow + líneas finas, estilo
+     "circuito") DETRÁS del texto, no al costado. Esto es un placeholder 100% CSS -- Diego
+     armó un prompt para generar la pieza final con una IA de imágenes (que acá no está
+     disponible); cuando la tenga, esta capa se reemplaza por esa imagen. El logo del
+     header se resolvió aparte, ver header.sitio (fondo navy de punta a punta). */
+  .hero::before {
+    content: ""; position: absolute; inset: -10%;
+    background:
+      radial-gradient(480px 360px at 85% 15%, rgba(232,118,43,0.14), transparent 60%),
+      radial-gradient(560px 420px at 15% 95%, rgba(18,41,90,0.10), transparent 60%),
+      repeating-linear-gradient(115deg, rgba(18,41,90,0.05) 0 1px, transparent 1px 46px);
+  }
+  .hero-grid {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 48px; align-items: center;
+  }
+  .hero h1 { font-size: 2.6rem; line-height: 1.12; color: var(--navy); margin: 0 0 14px; font-weight: 800; }
+  .hero .subt { font-size: 1.2rem; color: var(--texto-tenue); margin: 0 0 10px; }
+  .hero .destacado { color: var(--orange); font-weight: 700; font-size: 1.1rem; margin: 0 0 26px; }
+  .hero .btn-cta { font-size: 1.02rem; padding: 14px 28px; }
+
+  /* Mockup de laptop -- marco mas "disenado" (bisel grueso con brillo interior,
+     webcam con anillo, base con bisagra marcada) para que la pieza se sienta tan
+     terminada como un mockup dibujado, aunque la pantalla sea una captura real. */
+  .laptop { position: relative; max-width: 560px; margin: 0 auto; }
+  .laptop-cuerpo {
+    background: linear-gradient(145deg, #1a3263 0%, var(--navy-dark) 55%, #081433 100%);
+    border-radius: 18px 18px 6px 6px;
+    padding: 14px 14px 10px;
+    box-shadow: 0 25px 60px rgba(12, 29, 66, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .laptop-cuerpo .marco-camara {
+    display: flex; align-items: center; justify-content: center; padding: 2px 0 8px;
+  }
+  .laptop-cuerpo .marco-camara span {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: #0a1a3d; box-shadow: 0 0 0 2px #2a4476;
+  }
+  .pantalla-marco {
+    border-radius: 4px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.3);
+  }
+  .laptop-screenshot {
+    width: 100%; display: block;
+    aspect-ratio: 1600 / 500; object-fit: cover; object-position: top;
+  }
+  .laptop-base {
+    height: 14px;
+    background: linear-gradient(180deg, #d7dce6 0%, #aeb5c8 55%, #969fb6 100%);
+    border-radius: 3px 3px 12px 12px; position: relative;
+    box-shadow: 0 6px 12px rgba(18,41,90,0.2);
+  }
+  .laptop-base::after {
+    content: ""; position: absolute; left: 50%; top: -1px; transform: translateX(-50%);
+    width: 90px; height: 6px; background: #8d94a8; border-radius: 0 0 8px 8px;
+  }
+  .caption-real {
+    text-align: center; font-size: 0.78rem; color: var(--texto-tenue); margin-top: 20px;
+  }
+
+  /* 2026-11-27 (pedido Diego: "me gustaria una imagen del soft en un celular") -- celular
+     superpuesto abajo a la derecha de la laptop, mismo patrón visual (marco oscuro,
+     sombra), mostrando la pantalla de rondines/marcación del vigilador (datos ficticios). */
+  .telefono { position: absolute; right: -26px; bottom: -34px; width: 120px; z-index: 2; }
+  .telefono-cuerpo {
+    background: linear-gradient(160deg, #1a3263 0%, var(--navy-dark) 60%, #081433 100%);
+    border-radius: 20px; padding: 7px;
+    box-shadow: 0 18px 38px rgba(12,29,66,0.4), 0 0 0 1px rgba(255,255,255,0.08);
+  }
+  .telefono-notch {
+    width: 36%; height: 10px; background: #081433; border-radius: 0 0 8px 8px;
+    margin: 0 auto; position: relative;
+  }
+  .telefono-pantalla { border-radius: 13px; overflow: hidden; margin-top: -10px; }
+  .telefono-pantalla img { width: 100%; display: block; }
+
+  /* Secciones generales */
+  section.bloque { padding: 60px 0; }
+  .titulo-bloque { text-align: center; margin-bottom: 36px; }
+  .titulo-bloque h2 { font-size: 2rem; color: var(--navy); margin: 0 0 8px; font-weight: 800; }
+  .titulo-bloque p { color: var(--texto-tenue); font-size: 1.1rem; margin: 0; }
+
+  /* Insignia circular para iconos (mismo tratamiento en Modulos y en las tarjetas del CMI) */
+  .icono-badge {
+    width: 44px; height: 44px; border-radius: 50%; background: #fdeee1;
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+
+  /* Modulos */
+  .bloque-modulos { background: var(--gris-fondo); }
+  .grilla-modulos {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .modulo-item {
+    display: flex; align-items: center; gap: 14px; background: #fff;
+    border: 1px solid var(--borde); border-radius: 12px; padding: 18px 20px;
+    box-shadow: 0 2px 10px rgba(18,41,90,0.04);
+    cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .modulo-item:hover, .modulo-item:focus-visible {
+    transform: translateY(-3px); box-shadow: 0 10px 24px rgba(18,41,90,0.12);
+    outline: none;
+  }
+  .modulo-item span { font-weight: 700; color: var(--navy); font-size: 0.98rem; }
+
+  /* Lightbox de capturas por módulo (pedido Diego 2026-11-27: "podemos presionar rrhh y
+     que me lleve a una captura de rrhh? y asi de cada uno?"). Todas las capturas son
+     pantallas recreadas en el estilo visual real de Baudel con datos ficticios (nunca
+     datos reales de un cliente ni de una persona) -- ver img/modulos/*.png. */
+  .lightbox-fondo {
+    display: none; position: fixed; inset: 0; background: rgba(8,17,46,0.72);
+    z-index: 100; align-items: center; justify-content: center; padding: 24px;
+  }
+  .lightbox-fondo.abierto { display: flex; }
+  .lightbox-caja { max-width: 920px; width: 100%; }
+  .lightbox-caja img {
+    width: 100%; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .lightbox-cabecera { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .lightbox-cabecera span { color: #fff; font-weight: 700; }
+  .lightbox-cerrar {
+    background: none; border: none; color: #fff; font-size: 1.6rem; line-height: 1;
+    cursor: pointer; padding: 0 4px;
+  }
+  .lightbox-cerrar:hover { color: var(--orange); }
+
+  /* Tarjetas CMI */
+  .grilla-cmi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .tarjeta-cmi {
+    border: 1px solid var(--borde); border-radius: 12px; padding: 22px 24px;
+    background: #fff; box-shadow: 0 2px 10px rgba(18,41,90,0.04);
+  }
+  .tarjeta-cmi h3 {
+    display: flex; align-items: center; gap: 12px; font-size: 1.15rem; color: var(--navy);
+    margin: 0 0 16px; font-weight: 700;
+  }
+  .tarjeta-cmi h3 svg { flex: none; }
+  .fila-metrica {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 0; border-top: 1px solid var(--borde);
+  }
+  .fila-metrica:first-of-type { border-top: none; }
+  .fila-metrica .etiqueta-grupo { display: flex; align-items: center; gap: 9px; }
+  .fila-metrica .punto-naranja { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); flex: none; }
+  .fila-metrica .etiqueta { color: var(--texto-tenue); font-size: 0.92rem; }
+  .fila-metrica .valor-grupo { display: flex; align-items: center; gap: 8px; }
+  .fila-metrica .valor { font-weight: 700; font-size: 1.15rem; color: var(--texto); white-space: nowrap; }
+  .fila-metrica .mini-chart { flex: none; opacity: 0.85; }
+  .fila-metrica .valor.ok { color: #1f8a4c; }
+  .fila-metrica .valor.alerta { color: var(--orange); }
+  .nota-ilustrativa { text-align: center; color: var(--texto-tenue); font-size: 0.82rem; margin-top: 22px; }
+
+  /* Demo */
+  .bloque-demo { background: var(--gris-fondo); }
+  .grilla-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .grilla-demo h2 { font-size: 1.8rem; color: var(--navy); margin: 0 0 20px; font-weight: 800; }
+  .lista-check { list-style: none; margin: 0; padding: 0; }
+  .lista-check li {
+    display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: 1.02rem; color: var(--texto);
+  }
+  .lista-check li svg { flex: none; }
+
+  .form-demo {
+    background: #fff; border-radius: 14px; padding: 28px; border: 1px solid var(--borde);
+    box-shadow: 0 10px 30px rgba(18,41,90,0.06);
+  }
+  .form-demo label {
+    display: block; font-weight: 700; font-size: 0.88rem; color: var(--navy); margin: 14px 0 6px;
+  }
+  .form-demo label:first-child { margin-top: 0; }
+  .form-demo input {
+    width: 100%; padding: 11px 13px; border: 1px solid var(--borde); border-radius: 8px;
+    font-size: 0.95rem; color: var(--texto);
+  }
+  .form-demo button {
+    margin-top: 22px; width: 100%; padding: 14px; border: none; border-radius: 8px;
+    background: var(--orange); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+  }
+
+  footer.sitio {
+    background: var(--navy); color: #c9d3e8; padding: 22px 0; font-size: 0.85rem;
+  }
+  footer.sitio .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  footer.sitio a { color: #c9d3e8; }
+
+  /* Misión / Visión / Valores (pedido Diego 2026-11-27) */
+  .bloque-nosotros { border-top: 1px solid var(--borde); }
+  .grilla-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 44px; }
+  .tarjeta-mv {
+    border: 1px solid var(--borde); border-radius: 12px; padding: 26px 28px;
+    background: #fff; box-shadow: 0 2px 10px rgba(18,41,90,0.04);
+  }
+  .tarjeta-mv .icono-badge { margin-bottom: 14px; }
+  .tarjeta-mv h3 { font-size: 1.2rem; color: var(--navy); margin: 0 0 10px; font-weight: 800; }
+  .tarjeta-mv p { color: var(--texto); font-size: 1.02rem; line-height: 1.5; margin: 0; }
+
+  .grilla-valores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .valor-item { text-align: center; }
+  .icono-badge-chico {
+    width: 36px; height: 36px; border-radius: 50%; background: #fdeee1;
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+  }
+  .valor-item h4 { font-size: 0.95rem; color: var(--navy); margin: 0 0 6px; font-weight: 700; }
+  .valor-item p { font-size: 0.85rem; color: var(--texto-tenue); line-height: 1.4; margin: 0; }
+
+  @media (max-width: 880px) {
+    .hero-grid, .grilla-cmi, .grilla-demo, .grilla-mv { grid-template-columns: 1fr; }
+    .grilla-modulos { grid-template-columns: repeat(2, 1fr); }
+    .grilla-valores { grid-template-columns: repeat(2, 1fr); }
+    nav.links { display: none; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="sitio">
+  <div class="barra-nav">
+    <div class="marca">
+      <div class="marca-logo"><img src="img/logo_baudel.png" alt="Baudel" /></div>
+      <span>BAUDEL</span>
+    </div>
+    <nav class="links">
+      <a href="#modulos">Módulos</a>
+      <a href="#solucion">Solución</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a href="#contacto" class="btn-cta">Agendá una demo</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="contenedor hero-grid">
+    <div>
+      <h1>ERP PARA EMPRESAS<br/>DE SEGURIDAD</h1>
+      <p class="subt">Una solución para toda tu operación.</p>
+      <p class="destacado">100% local. Sos dueño de tus datos.</p>
+      <a href="#contacto" class="btn-cta">Agendá una demo</a>
+    </div>
+    <div>
+      <div class="laptop">
+        <div class="laptop-cuerpo">
+          <div class="marco-camara"><span></span></div>
+          <div class="pantalla-marco">
+            <img class="laptop-screenshot" src="img/panel_cmi.png" alt="Captura real del Cuadro de Mando Integral de Baudel" />
+          </div>
+        </div>
+        <div class="laptop-base"></div>
+        <div class="telefono">
+          <div class="telefono-cuerpo">
+            <div class="telefono-notch"></div>
+            <div class="telefono-pantalla"><img src="img/celular.png" alt="Baudel en el celular — marcación y rondines" /></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption-real">↑ Captura real de la pantalla "Cuadro de Mando Integral" de Baudel (datos de ejemplo) · celular: vista ilustrativa</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloque bloque-modulos" id="modulos">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <h2>Módulos</h2>
+      <p>Las áreas de tu empresa que ya cubre Baudel</p>
+    </div>
+    <div class="grilla-modulos">
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/rrhh.png" data-titulo="RRHH">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M14.5 14.8c2.6.3 4.5 2.3 4.5 5.2"/></svg></div>
+        <span>RRHH</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/habilitaciones.png" data-titulo="Habilitaciones">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <span>Habilitaciones</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/asistencia.png" data-titulo="Toma de asistencia en el servicio">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <span>Toma de asistencia en el servicio</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/cotizador.png" data-titulo="Cotizador de servicios">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M7 3h10v18l-5-3-5 3V3z"/></svg></div>
+        <span>Cotizador de servicios</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/liquidacion.png" data-titulo="Liquidación de horas y sueldos">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 14h4"/></svg></div>
+        <span>Liquidación de horas y sueldos</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/calidad.png" data-titulo="Calidad">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9 12.5l1.8 1.8L15.5 9.5"/></svg></div>
+        <span>Calidad</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/facturacion.png" data-titulo="Facturación desde horas de asistencia">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v3h3M9 12h6M9 16h6"/></svg></div>
+        <span>Facturación desde horas de asistencia</span>
+      </div>
+
+      <div class="modulo-item" tabindex="0" role="button" data-captura="img/modulos/recorridas.png" data-titulo="Control de recorridas y rondines">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M12 22s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="11" r="2.4"/></svg></div>
+        <span>Control de recorridas y rondines</span>
+      </div>
+
+    </div>
+    <p class="nota-ilustrativa">Tocá cualquier módulo para ver una captura de esa pantalla.</p>
+  </div>
+</section>
+
+<section class="bloque" id="solucion">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <h2>Cuadro de Mando Integral</h2>
+      <p>Toda tu empresa en una sola pantalla</p>
+    </div>
+    <div class="grilla-cmi">
+
+      <div class="tarjeta-cmi">
+        <h3>
+          <div class="icono-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          Operativo
+        </h3>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Vigiladores activos</span></span><span class="valor-grupo"><span class="valor">128</span><svg class="mini-chart" width="32" height="18" viewBox="0 0 32 18"><polyline points="0,14 6,10 12,12 18,4 24,7 30,2" fill="none" stroke="#e8762b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="2" r="2.2" fill="#e8762b"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Puestos cubiertos</span></span><span class="valor-grupo"><span class="valor ok">42/45 · 90%</span><svg class="mini-chart" width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="10" width="4" height="8" rx="1" fill="#e8762b"/><rect x="8" y="6" width="4" height="12" rx="1" fill="#e8762b"/><rect x="16" y="2" width="4" height="16" rx="1" fill="#e8762b"/><rect x="24" y="8" width="4" height="10" rx="1" fill="#f6c9a8"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Recorridas hoy</span></span><span class="valor-grupo"><span class="valor">42</span><svg class="mini-chart" width="32" height="18" viewBox="0 0 32 18"><polyline points="0,8 6,12 12,6 18,9 24,3 30,5" fill="none" stroke="#e8762b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="5" r="2.2" fill="#e8762b"/></svg></span></div>
+      </div>
+
+      <div class="tarjeta-cmi">
+        <h3>
+          <div class="icono-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg></div>
+          Económico
+        </h3>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Facturación del mes</span></span><span class="valor-grupo"><span class="valor">$ 2.850.000</span><svg class="mini-chart" width="32" height="18" viewBox="0 0 32 18"><polyline points="0,14 6,11 12,12 18,6 24,8 30,2" fill="none" stroke="#e8762b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="2" r="2.2" fill="#e8762b"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Costo por puesto</span></span><span class="valor-grupo"><span class="valor">$ 67.500</span><svg class="mini-chart" width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="12" width="4" height="6" rx="1" fill="#e8762b"/><rect x="8" y="8" width="4" height="10" rx="1" fill="#e8762b"/><rect x="16" y="4" width="4" height="14" rx="1" fill="#e8762b"/><rect x="24" y="10" width="4" height="8" rx="1" fill="#f6c9a8"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Horas extras</span></span><span class="valor-grupo"><span class="valor alerta">86 hs</span><svg class="mini-chart" width="32" height="18" viewBox="0 0 32 18"><polyline points="0,4 6,7 12,3 18,9 24,6 30,13" fill="none" stroke="#e8762b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="13" r="2.2" fill="#e8762b"/></svg></span></div>
+      </div>
+
+      <div class="tarjeta-cmi">
+        <h3>
+          <div class="icono-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M14.5 14.8c2.6.3 4.5 2.3 4.5 5.2"/></svg></div>
+          Personas
+        </h3>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Ausentismo</span></span><span class="valor-grupo"><span class="valor ok">3.2%</span><svg class="mini-chart" width="32" height="18" viewBox="0 0 32 18"><polyline points="0,5 6,8 12,4 18,10 24,7 30,13" fill="none" stroke="#e8762b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="13" r="2.2" fill="#e8762b"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Habilitaciones por vencer</span></span><span class="valor-grupo"><span class="valor alerta">5</span><svg class="mini-chart" width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="13" width="4" height="5" rx="1" fill="#e8762b"/><rect x="8" y="9" width="4" height="9" rx="1" fill="#e8762b"/><rect x="16" y="2" width="4" height="16" rx="1" fill="#e8762b"/><rect x="24" y="6" width="4" height="12" rx="1" fill="#f6c9a8"/></svg></span></div>
+        <div class="fila-metrica"><span class="etiqueta-grupo"><span class="punto-naranja"></span><span class="etiqueta">Licencias</span></span><span class="valor-grupo"><span class="valor">2</span><svg class="mini-chart" width="28" height="18" viewBox="0 0 28 18"><rect x="0" y="6" width="4" height="12" rx="1" fill="#e8762b"/><rect x="8" y="10" width="4" height="8" rx="1" fill="#e8762b"/><rect x="16" y="8" width="4" height="10" rx="1" fill="#e8762b"/><rect x="24" y="12" width="4" height="6" rx="1" fill="#f6c9a8"/></svg></span></div>
+      </div>
+
+    </div>
+    <p class="nota-ilustrativa">Valores de ejemplo. Los indicadores reales se calculan en vivo con los datos cargados en tu instalación de Baudel.</p>
+  </div>
+</section>
+
+<section class="bloque bloque-nosotros" id="nosotros">
+  <div class="contenedor">
+    <div class="titulo-bloque">
+      <h2>Misión, Visión y Valores</h2>
+      <p>Por qué existe Baudel y cómo trabajamos</p>
+    </div>
+
+    <div class="grilla-mv">
+      <div class="tarjeta-mv">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M5 3v18"/><path d="M5 4h11l-2 4 2 4H5"/></svg></div>
+        <h3>Misión</h3>
+        <p>Simplificar la gestión de tu empresa de seguridad: todo en un solo sistema, bajo tu control.</p>
+      </div>
+      <div class="tarjeta-mv">
+        <div class="icono-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Visión</h3>
+        <p>Ser la plataforma que transforme la forma en que se gestiona la seguridad privada, donde cada decisión se tome con datos, no con intuición.</p>
+      </div>
+    </div>
+
+    <div class="grilla-valores">
+      <div class="valor-item">
+        <div class="icono-badge-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.3"/></svg></div>
+        <h4>Control</h4>
+        <p>Todo en un solo lugar, visible y auditable.</p>
+      </div>
+      <div class="valor-item">
+        <div class="icono-badge-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg></div>
+        <h4>Simplicidad</h4>
+        <p>Si no es fácil de usar, no sirve.</p>
+      </div>
+      <div class="valor-item">
+        <div class="icono-badge-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-8.4 8.4 8.6 8.6 0 0 1-3.8-.9L3 20l1-5.8a8.4 8.4 0 1 1 17-2.7z"/></svg></div>
+        <h4>Compromiso con el cliente</h4>
+        <p>Acompañamos todo el recorrido, no vendemos un sistema y desaparecemos.</p>
+      </div>
+      <div class="valor-item">
+        <div class="icono-badge-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.4 8.4-8 10-4.6-1.6-8-5-8-10V6l8-4z"/></svg></div>
+        <h4>Confiabilidad</h4>
+        <p>Tus datos no salen de tu empresa.</p>
+      </div>
+      <div class="valor-item">
+        <div class="icono-badge-chico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8762b" stroke-width="2"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
+        <h4>Mejora continua</h4>
+        <p>El sistema crece con tu empresa, no al revés.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bloque bloque-demo" id="contacto">
+  <div class="contenedor grilla-demo">
+    <div>
+      <h2>Agendá tu demo y conocé BAUDEL</h2>
+      <ul class="lista-check">
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg> Soporte especializado</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg> Tus datos no salen de tu empresa</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg> Sin nube, sin terceros</li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1f8a4c" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg> Control total de tu información</li>
+      </ul>
+    </div>
+    <form class="form-demo" onsubmit="event.preventDefault(); alert('Formulario de ejemplo — conectar a tu backend/CRM real antes de publicar.');">
+      <label for="f-nombre">Nombre</label>
+      <input id="f-nombre" type="text" placeholder="Tu nombre" required />
+      <label for="f-empresa">Empresa</label>
+      <input id="f-empresa" type="text" placeholder="Nombre de la empresa" required />
+      <label for="f-email">Email</label>
+      <input id="f-email" type="email" placeholder="tu@email.com" required />
+      <label for="f-telefono">Teléfono</label>
+      <input id="f-telefono" type="tel" placeholder="+54 9 11 ...." />
+      <button type="submit">Agendá tu demo</button>
+    </form>
+  </div>
+</section>
+
+<footer class="sitio">
+  <div class="contenedor">
+    <span>© 2026 BAUDEL ERP · Seguridad</span>
+    <span><a href="#">Privacidad</a> · <a href="mailto:ventas@baudel.net">ventas@baudel.net</a></span>
+  </div>
+</footer>
+
+<div class="lightbox-fondo" id="lightbox">
+  <div class="lightbox-caja">
+    <div class="lightbox-cabecera">
+      <span id="lightbox-titulo"></span>
+      <button type="button" class="lightbox-cerrar" id="lightbox-cerrar" aria-label="Cerrar">&times;</button>
+    </div>
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+</div>
+<script>
+(function () {
+  var lightbox = document.getElementById("lightbox");
+  var img = document.getElementById("lightbox-img");
+  var titulo = document.getElementById("lightbox-titulo");
+  function abrir(captura, nombre) {
+    img.src = captura;
+    img.alt = "Captura de " + nombre;
+    titulo.textContent = nombre;
+    lightbox.classList.add("abierto");
+  }
+  function cerrar() { lightbox.classList.remove("abierto"); }
+  document.querySelectorAll(".modulo-item").forEach(function (item) {
+    item.addEventListener("click", function () { abrir(item.dataset.captura, item.dataset.titulo); });
+    item.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(item.dataset.captura, item.dataset.titulo); }
+    });
+  });
+  document.getElementById("lightbox-cerrar").addEventListener("click", cerrar);
+  lightbox.addEventListener("click", function (e) { if (e.target === lightbox) { cerrar(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") { cerrar(); } });
+})();
+</script>
+</body>
+</html>
