@@ -486,12 +486,11 @@
       <input type="hidden" name="access_key" value="0c49fd5e-fee5-4e5c-abef-c8cc286eaf17" />
       <input type="hidden" name="subject" value="Nueva demo solicitada desde la web de Baudel" />
       <input type="hidden" name="from_name" value="Web Baudel" />
-      <!-- 2026-11-27 (pedido Diego): las cotizaciones las piden a estos 3 mails. El campo
-           real de Web3Forms para copia es "ccemail" (separado por punto y coma), NO "cc"
-           -- "cc" no existe en su API y llegaba como un dato de formulario más, no como
-           copia real. OJO: ccemail es función PRO de Web3Forms -- si la cuenta de
-           ventas@baudel.net no tiene plan de pago, esta copia no va a funcionar igual. -->
-      <input type="hidden" name="ccemail" value="diegoragazzoli@gmail.com; lillomarquez26@gmail.com" />
+      <!-- 2026-11-27 (pedido Diego): las cotizaciones las piden a 3 mails, pero "ccemail" es
+           función PRO de Web3Forms y la cuenta de ventas@baudel.net no la tiene activa todavía
+           -- con el campo puesto, Web3Forms rechaza el envío ENTERO ("Pro feature... Upgrade
+           to use ccemail"), ni siquiera llega el principal. Lo saco hasta que se confirme el
+           plan Pro; reactivar este input apenas esté. -->
       <label for="f-nombre">Nombre</label>
       <input id="f-nombre" name="Nombre" type="text" placeholder="Tu nombre" required />
       <label for="f-empresa">Empresa</label>
@@ -545,7 +544,7 @@
           form.reset();
         } else {
           mensaje.style.color = "#c0392b";
-          mensaje.textContent = "No se pudo enviar: " + (datos.message || "error desconocido") + " (diagnóstico temporal)";
+          mensaje.textContent = "No se pudo enviar. Probá de nuevo en un momento.";
         }
       })
       .catch(function () {
