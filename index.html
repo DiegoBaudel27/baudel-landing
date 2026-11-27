@@ -481,10 +481,9 @@
       </ul>
     </div>
     <!-- 2026-11-27 (pedido Diego): el formulario manda el mail con Web3Forms (gratis, sin
-         backend propio) -- FALTA pegar la "access_key" real (ver abajo, input hidden) antes
-         de publicar: se consigue en https://web3forms.com (solo pide un mail, sin cuenta). -->
+         backend propio). Access key real cargada (cuenta ventas@baudel.net). -->
     <form class="form-demo" id="form-demo">
-      <input type="hidden" name="access_key" value="PEGAR_ACA_LA_ACCESS_KEY_DE_WEB3FORMS" />
+      <input type="hidden" name="access_key" value="0c49fd5e-fee5-4e5c-abef-c8cc286eaf17" />
       <input type="hidden" name="subject" value="Nueva demo solicitada desde la web de Baudel" />
       <input type="hidden" name="from_name" value="Web Baudel" />
       <!-- 2026-11-27 (pedido Diego): las cotizaciones las piden a estos 3 mails. El
@@ -529,11 +528,6 @@
   var mensaje = document.getElementById("form-demo-mensaje");
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (form.access_key.value === "PEGAR_ACA_LA_ACCESS_KEY_DE_WEB3FORMS") {
-      mensaje.style.color = "#c0392b";
-      mensaje.textContent = "Formulario sin configurar todavía (falta la access_key de Web3Forms) -- no se mandó nada.";
-      return;
-    }
     boton.disabled = true;
     boton.textContent = "Enviando...";
     mensaje.textContent = "";
