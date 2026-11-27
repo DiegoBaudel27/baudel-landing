@@ -487,6 +487,11 @@
       <input type="hidden" name="access_key" value="PEGAR_ACA_LA_ACCESS_KEY_DE_WEB3FORMS" />
       <input type="hidden" name="subject" value="Nueva demo solicitada desde la web de Baudel" />
       <input type="hidden" name="from_name" value="Web Baudel" />
+      <!-- 2026-11-27 (pedido Diego): las cotizaciones las piden a estos 3 mails. El
+           access_key de arriba se saca en web3forms.com con ventas@baudel.net (el
+           principal); estos dos van de copia, vía el campo "cc" de Web3Forms (no hace
+           falta otra access_key ni configurarlos en el panel de Web3Forms). -->
+      <input type="hidden" name="cc" value="diegoragazzoli@gmail.com,lillomarquez26@gmail.com" />
       <label for="f-nombre">Nombre</label>
       <input id="f-nombre" name="Nombre" type="text" placeholder="Tu nombre" required />
       <label for="f-empresa">Empresa</label>
